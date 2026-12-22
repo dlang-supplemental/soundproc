@@ -1,0 +1,12 @@
+# Allow-list .gitignore
+*
+!.gitignore
+!dub.sdl
+!VERSION
+!README.md
+!CHANGELOG.adoc
+!LICENSE
+!.github/
+!.github/**
+!source/
+!source/**

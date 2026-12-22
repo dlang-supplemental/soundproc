@@ -1,0 +1,12 @@
+= changelog
+
+== 2026-12-22
+
+=== Initial release (0.1.0)
+
+* Created `soundproc` native D library built on `audio-formats ~>3.2.0` and `tgc ~>0.2.0`.
+* Added `@nogc nothrow` SPL envelope computation (`fullDuration` and `fixedSlice`), `WaveformPyramid` + `.wfcache` binary cache, and `RollingLevelRing`.
+* Added `@nogc nothrow` DSP primitives: DC offset removal, peak normalization, dB gain, mono mixdown, linear resampling, silence detection & trim.
+* Added zero-idle-lock audio I/O via `audio-formats` plus native Windows Media Foundation `.m4a` (AAC) decoding and encoding (`soundproc.mf_codec`).
+* Added `safeRenameAudioFile` with transient-lock retry backoff and sidecar preservation.
+* Added Windows WASAPI device enumeration, live capture (`AudioRecorder`), and memory-backed variable-speed playback (`AudioPlayer`).

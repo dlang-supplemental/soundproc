@@ -1,0 +1,29 @@
+name "soundproc"
+description "Native D @nogc sound analysis (SPL envelopes, waveform pyramids), DSP, WAV/FLAC/OGG/MP3/M4A I/O, lock-free safe rename, and WASAPI capture/playback"
+authors "amdphreak"
+copyright "Copyright (c) 2026, dlang-supplemental contributors"
+license "BSL-1.0"
+version "0.1.0"
+
+targetType "library"
+targetName "soundproc"
+
+dependency "audio-formats" version="~>3.2.0"
+dependency "tgc" version="~>0.2.0"
+
+libs "ole32" "oleaut32" "uuid" "avrt" "mfplat" "mfreadwrite" "mfuuid" "propsys" platform="windows"
+
+configuration "library" {
+	targetType "library"
+	importPaths "source"
+	sourcePaths "source"
+	stringImportPaths "."
+}
+
+configuration "unittest" {
+	targetType "library"
+	importPaths "source"
+	sourcePaths "source"
+	stringImportPaths "."
+	versions "Tgc_default"
+}
